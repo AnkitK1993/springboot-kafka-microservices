@@ -1,5 +1,17 @@
+server:
+  port: 8081
 spring:
   application:
     name: stock-service
-server:
-  port: 8081
+  kafka:
+    bootstrap-servers: localhost:9092
+    consumer:
+      group-id: stock
+      auto-offset-reset: earliest
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.springframework.kafka.support.serializer.JsonDeserializer
+      properties:
+        spring.json.trusted.packages: "*"
+        spring.json.value.default.type: com.ankit.basedomains.dto.OrderEvent
+    topic:
+      name: order_topics

@@ -3,14 +3,15 @@ package com.ankit.orderservice.controller;
 import com.ankit.basedomains.dto.Order;
 import com.ankit.basedomains.dto.OrderEvent;
 import com.ankit.orderservice.kafka.OrderProducer;
-import org.springframework.stereotype.Controller;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
 
 import java.util.UUID;
 
-@Controller
+@RestController
 @RequestMapping("/api/v1")
 public class OrderController {
 
@@ -21,7 +22,7 @@ public class OrderController {
     }
 
     @PostMapping("/orders")
-    public String placeOrder(@RequestBody Order order) {
+    public ResponseEntity<String> placeOrder(@RequestBody Order order) {
 
         order.setOrderId(UUID.randomUUID().toString());
 
@@ -32,6 +33,6 @@ public class OrderController {
 
         orderProducer.sendMessage(orderEvent);
 
-        return "Order placed successfully";
+        return ResponseEntity.ok("Order placed successfully");
     }
 }

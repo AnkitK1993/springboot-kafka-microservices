@@ -15,9 +15,9 @@ public class OrderProducer {
 
     private NewTopic topic;
 
-    private KafkaTemplate<String, String> kafkaTemplate;
+    private KafkaTemplate<String, OrderEvent> kafkaTemplate;
 
-    public OrderProducer(NewTopic topic, KafkaTemplate<String, String> kafkaTemplate) {
+    public OrderProducer(NewTopic topic, KafkaTemplate<String, OrderEvent> kafkaTemplate) {
         this.topic = topic;
         this.kafkaTemplate = kafkaTemplate;
     }
